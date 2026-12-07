@@ -32,3 +32,5 @@ gradle/
 gradlew
 gradlew.bat
     
+# Terraform
+.terraform/
