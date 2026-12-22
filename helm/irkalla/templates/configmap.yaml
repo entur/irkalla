@@ -42,15 +42,15 @@ data:
 
     # Spring Actuator
     management.server.port={{ .Values.common.service.managementPort }}
-    management.endpoints.enabled-by-default=false
-    management.endpoint.info.enabled=true
-    management.endpoint.health.enabled=true
+    management.endpoints.access.default=none
+    management.endpoint.info.access=unrestricted
+    management.endpoint.health.access=unrestricted
     management.endpoint.health.group.readiness.include=readinessState
     management.health.pubsub.enabled=false
-    management.endpoint.prometheus.enabled=true
+    management.endpoint.prometheus.access=unrestricted
     management.endpoints.web.exposure.include=info,health,prometheus
 
-    spring.jackson.serialization.write-dates-as-timestamps=false
+    spring.jackson.datatype.datetime.write-dates-as-timestamps=false
     # disable local redelivery to force Camel routes to be retried entirely.
     # this prevents a local retry from sending inconsistent requests to chouette
     irkalla.camel.redelivery.max=0
@@ -66,14 +66,14 @@ data:
     camel.component.kafka.additional-properties[basic.auth.user.info]=${KAFKAUSERNAME}:${KAFKAPASSWORD}
 
     # Camel
-    camel.springboot.name=Irkalla
-    camel.springboot.message-history=true
+    camel.main.name=Irkalla
+    camel.main.message-history=true
     camel.dataformat.jackson.module-refs=jacksonJavaTimeModule
     camel.servlet.mapping.context-path=/services/*
     camel.cluster.kubernetes.enabled=true
     camel.cluster.kubernetes.cluster-labels[app]=irkalla
     camel.cluster.kubernetes.config-map-name=irkalla-leaders
-    camel.springboot.use-breadcrumb=true
+    camel.main.use-breadcrumb=true
     # the Camel shutdown timeout must be shorter than the Kubernetes terminationGracePeriod
     irkalla.shutdown.timeout=25
 

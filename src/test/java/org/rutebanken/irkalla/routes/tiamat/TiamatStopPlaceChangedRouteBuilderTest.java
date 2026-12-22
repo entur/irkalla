@@ -31,7 +31,7 @@ import org.rutebanken.irkalla.routes.tiamat.graphql.model.Name;
 import org.rutebanken.irkalla.routes.tiamat.graphql.model.StopPlace;
 import org.rutebanken.irkalla.routes.tiamat.graphql.model.ValidBetween;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.time.Instant;
 import java.util.Map;
@@ -40,7 +40,7 @@ import java.util.Map;
 @SpringBootTest(classes = IrkallaApplication.class)
 class TiamatStopPlaceChangedRouteBuilderTest extends RouteBuilderIntegrationTestBase {
 
-    @MockBean(name = "stopPlaceDao")
+    @MockitoBean(name = "stopPlaceDao")
     private StopPlaceDao stopPlaceDao;
 
     @Produce("direct:handleStopPlaceChanged")
