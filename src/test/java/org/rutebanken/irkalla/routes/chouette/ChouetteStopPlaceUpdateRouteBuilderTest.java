@@ -39,6 +39,9 @@ class ChouetteStopPlaceUpdateRouteBuilderTest extends RouteBuilderIntegrationTes
     @Produce( "google-pubsub:{{irkalla.pubsub.project.id}}:ChouetteStopPlaceSyncQueue")
     protected ProducerTemplate updateStopPlaces;
 
+    @Produce("direct:triggerDeltaSync")
+    protected ProducerTemplate triggerDeltaSync;
+
     @Value("${chouette.url}")
     private String chouetteUrl;
 
@@ -119,6 +122,28 @@ class ChouetteStopPlaceUpdateRouteBuilderTest extends RouteBuilderIntegrationTes
 
         updateStopPlaces.sendBody("dummy");
 
+
+        tiamatExportChanges.assertIsSatisfied();
+    }
+
+    @Test
+    void testDeltaSyncTriggerWithoutBody() throws Exception {
+        String exportPath = tiamatUrl + publicationDeliveryPath + "*";
+
+        AdviceWith.adviceWith(context, "chouette-synchronize-stop-places-delta-quartz",
+                a -> a.replaceFromWith("direct:triggerDeltaSync"));
+
+        AdviceWith.adviceWith(context, "tiamat-get-batch-of-changed-stop-places-as-netex",
+                a -> a.interceptSendToEndpoint(exportPath)
+                        .skipSendToOriginalEndpoint().to("mock:tiamatExportChanges"));
+
+        context.start();
+
+        tiamatExportChanges.expectedMessageCount(1);
+        tiamatExportChanges.whenExchangeReceived(1, e -> e.getIn().setHeader(Exchange.HTTP_RESPONSE_CODE, "204"));
+
+        // Quartz sends an exchange without a body
+        triggerDeltaSync.sendBody(null);
 
         tiamatExportChanges.assertIsSatisfied();
     }
