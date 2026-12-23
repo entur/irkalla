@@ -7,6 +7,14 @@ common:
   service:
     internalPort: 8080
   container:
+    env:
+      # JVM flags. The java launcher reads JDK_JAVA_OPTIONS and logs it once at start ("Picked up ...").
+      # The value is in the pod spec, so a change rolls the pods and needs no new image.
+      - name: JDK_JAVA_OPTIONS
+        value: >-
+          -Xmx950m
+          -Dspring.config.location=/etc/application-config/application.properties
+          -Dfile.encoding=UTF-8
     envFrom:
       - secretRef:
           name: auth-internal-credentials
