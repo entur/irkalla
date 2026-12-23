@@ -9,4 +9,4 @@ COPY --from=builder /builder/extracted/dependencies/ ./
 COPY --from=builder /builder/extracted/spring-boot-loader/ ./
 COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
 COPY --from=builder /builder/extracted/application/ ./
-ENTRYPOINT [ "java", "-Xmx950m", "-Dspring.config.location=/etc/application-config/application.properties", "-Dfile.encoding=UTF-8", "-jar", "application.jar" ]
+ENTRYPOINT [ "java", "-jar", "application.jar" ]
